@@ -4,28 +4,31 @@ public enum Mode {
     BINARY("0100", 2),
     KANJI("1000", 3);
 
-    private final String mode;
+    private final String modeIndicator;
     private final int index;
 
-    Mode(String mode, int index) {
-        this.mode = mode;
+    Mode(String modeIndicator, int index) {
+        this.modeIndicator = modeIndicator;
         this.index = index;
     }
 
-    public static String EfficientMode(String input) {
-        String mode = "";
+    public static Mode EfficientMode(String input) {
         if(input.matches("\\d+")){
-            mode = "0000";
+            return NUMERIC;
         }else if(input.matches("[0-9A-Z $%*+\\-./:]+")) {
-            mode = "0001";
+            return ALPHANUMERIC;
         }else if(!input.matches("[0-9A-Z $%*+\\-./:]+") && input.matches("[\\x20-\\x7E]+")) {
-            mode = "0010";
+            return BINARY;
+        }else {
+            return KANJI;
         }
-
-        return mode;
     }
 
     public int getIndex() {
         return index;
+    }
+
+    public String getModeIndicator() {
+        return modeIndicator;
     }
 }

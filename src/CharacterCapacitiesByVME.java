@@ -47,6 +47,13 @@ public class CharacterCapacitiesByVME {
         int ModeIndex = mode.getIndex();
         int version = 1;
 
+        if(mode == Mode.NUMERIC && DataLength > 7089
+                || mode == Mode.ALPHANUMERIC && DataLength > 4296
+                || mode == Mode.BINARY && DataLength > 2953
+                || mode == Mode.KANJI && DataLength > 1817) {
+            System.out.println("This data length is to large and can not be made into a QR Code!");
+        }
+
         for(int i = 0; i < CharacterCapacities.length; i++) {
             if(DataLength < CharacterCapacities[i][ErrorIndex][ModeIndex]) {
                 version = i + 1;
