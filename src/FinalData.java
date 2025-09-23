@@ -2,9 +2,15 @@ public class FinalData {
     private String inputData;
     private ErrorLevel errorLevel;
     private int version;
+
+    // the bit String needet in final QR code
     private Mode modeIndicator;
     private String characterCountIndicator;
-    private String encodetInputData;
+    private String encodedInputData;
+
+    private StringBuilder finalRawDataBits;
+
+
 
     public FinalData(String inputData, ErrorLevel errorLevel) {
         this.inputData = inputData.trim();
@@ -12,7 +18,8 @@ public class FinalData {
         this.modeIndicator = Mode.EfficientMode(inputData);
         this.version = CharacterCapacitiesByVME.getMostEfficientVersion(inputData.length(), errorLevel, modeIndicator);
         this.characterCountIndicator = CharacterCount.getCharacterCountIndicator(this);
-        this.encodetInputData = Encode.numericModeEncoding(inputData);
+        this.encodedInputData = Encode.numericModeEncoding(inputData);
+        this.finalRawDataBits = FinalDataFormatClass.setRightPadding(this);
     }
 
     public String getInputData() {
@@ -35,6 +42,10 @@ public class FinalData {
         return characterCountIndicator;
     }
 
+    public String getEncodedInputData() {
+        return encodedInputData;
+    }
+
     public void setInputData(String inputData) {
         this.inputData = inputData;
     }
@@ -53,5 +64,9 @@ public class FinalData {
 
     public void setCharacterCountIndicator(String characterCountIndicator) {
         this.characterCountIndicator = characterCountIndicator;
+    }
+
+    public void setEncodedInputData(String encodedInputData) {
+        this.encodedInputData = encodedInputData;
     }
 }
