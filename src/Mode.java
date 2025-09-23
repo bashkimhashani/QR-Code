@@ -1,7 +1,7 @@
 public enum Mode {
     NUMERIC("0001", 0),
     ALPHANUMERIC("0010", 1),
-    BINARY("0100", 2),
+    BYTE("0100", 2),
     KANJI("1000", 3);
 
     private final String modeIndicator;
@@ -18,7 +18,7 @@ public enum Mode {
         }else if(input.matches("[0-9A-Z $%*+\\-./:]+")) {
             return ALPHANUMERIC;
         }else if(!input.matches("[0-9A-Z $%*+\\-./:]+") && input.matches("[\\x20-\\x7E]+")) {
-            return BINARY;
+            return BYTE;
         }else {
             return KANJI;
         }

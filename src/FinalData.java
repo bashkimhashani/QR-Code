@@ -1,16 +1,18 @@
 public class FinalData {
     private String inputData;
     private ErrorLevel errorLevel;
-    private Mode modeIndicator;
     private int version;
-
+    private Mode modeIndicator;
     private String characterCountIndicator;
+    private String encodetInputData;
 
     public FinalData(String inputData, ErrorLevel errorLevel) {
-        this.inputData = inputData;
+        this.inputData = inputData.trim();
         this.errorLevel = errorLevel;
         this.modeIndicator = Mode.EfficientMode(inputData);
         this.version = CharacterCapacitiesByVME.getMostEfficientVersion(inputData.length(), errorLevel, modeIndicator);
+        this.characterCountIndicator = CharacterCount.getCharacterCountIndicator(this);
+        this.encodetInputData = Encode.numericModeEncoding(inputData);
     }
 
     public String getInputData() {
