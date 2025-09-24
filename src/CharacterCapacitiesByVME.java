@@ -1,5 +1,5 @@
 public class CharacterCapacitiesByVME {
-    private static int[][][] CharacterCapacities = {
+    private static final int[][][] CharacterCapacities = {
             {{41, 25, 17, 10}, {34, 20, 14, 8}, {27, 16, 11, 7}, {17, 10, 7, 4}},    // Version 1
             {{77, 47, 32, 20}, {63, 38, 26, 16}, {48, 29, 20, 12}, {34, 20, 14, 8}},  // Version 2
             {{127, 77, 53, 32}, {101, 61, 42, 26}, {77, 47, 32, 20}, {58, 35, 24, 15}}, // Version 3
