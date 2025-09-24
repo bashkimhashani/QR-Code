@@ -44,8 +44,11 @@ public class FinalDataFormatClass {
 
     public static StringBuilder setRightPadding(FinalData data) {
         StringBuilder result = new StringBuilder();
+        result.append(data.getModeIndicator().getModeIndicator());
+        result.append(data.getCharacterCountIndicator());
+        result.append(data.getEncodedInputData());
 
-        int numberOfRequiredBits = 8 * TotalNumberOfDataCodewordsForVersionAndECL[data.getVersion()][data.getModeIndicator().getIndex()];
+        int numberOfRequiredBits = 8 * TotalNumberOfDataCodewordsForVersionAndECL[data.getVersion() - 1][data.getErrorLevel().getIndex()];
         int lengthOfData = data.getModeIndicator().getModeIndicator().length() + data.getCharacterCountIndicator().length() + data.getEncodedInputData().length();
 
         if(numberOfRequiredBits > lengthOfData) {

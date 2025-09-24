@@ -18,7 +18,7 @@ public class FinalData {
         this.modeIndicator = Mode.EfficientMode(inputData);
         this.version = CharacterCapacitiesByVME.getMostEfficientVersion(inputData.length(), errorLevel, modeIndicator);
         this.characterCountIndicator = CharacterCount.getCharacterCountIndicator(this);
-        this.encodedInputData = Encode.numericModeEncoding(inputData);
+        this.encodedInputData = Encode.encodeBasedOnModeIndicator(inputData, modeIndicator);
         this.finalRawDataBits = FinalDataFormatClass.setRightPadding(this);
     }
 
@@ -46,6 +46,10 @@ public class FinalData {
         return encodedInputData;
     }
 
+    public StringBuilder getFinalRawDataBits() {
+        return finalRawDataBits;
+    }
+
     public void setInputData(String inputData) {
         this.inputData = inputData;
     }
@@ -68,5 +72,9 @@ public class FinalData {
 
     public void setEncodedInputData(String encodedInputData) {
         this.encodedInputData = encodedInputData;
+    }
+
+    public void setFinalRawDataBits(StringBuilder finalRawDataBits) {
+        this.finalRawDataBits = finalRawDataBits;
     }
 }

@@ -14,21 +14,7 @@ public class Encode {
         }
     }
 
-    public static String numericModeEncoding(String input) {
-        int paddingNeeded = input.length() % 3;
-
-        String inputData = paddingNeeded == 1 ? input + "  " : input + " ";
-
-        StringBuilder numericModeEncodingStringBuilder = new StringBuilder();
-
-        for (int i = 0; i < inputData.length(); i = i + 3) {
-            numericModeEncodingStringBuilder.append(inputData, i, i + 3);
-        }
-
-        return numericModeEncodingStringBuilder.toString();
-    }
-
-    public static String customBinaryEncode(String number) {
+    public static String numericModeEncoding(String number) {
         String numberTrimmed = number.trim();
         StringBuilder result = new StringBuilder();
 

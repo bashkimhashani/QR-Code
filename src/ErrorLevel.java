@@ -16,7 +16,7 @@ public enum ErrorLevel {
         return level;
     }
 
-    public int GetVersionIndex() {
+    public int getIndex() {
         return index;
     }
 }

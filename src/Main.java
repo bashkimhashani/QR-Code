@@ -2,14 +2,44 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        String input = "123456789";
+        ErrorLevel EClevel = ErrorLevel.Q;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        FinalData qrCodeTest = new FinalData(input, EClevel);
+
+        System.out.println("Input Data: " + qrCodeTest.getInputData());
+        System.out.println("Error Correction Level: " + qrCodeTest.getErrorLevel());
+        System.out.println("Version: " +qrCodeTest.getVersion());
+        System.out.println("Mode Indicator: " + qrCodeTest.getModeIndicator().getModeIndicator());
+        System.out.println("Character Count Indicator: " + qrCodeTest.getCharacterCountIndicator());
+        System.out.println("Encoded Input Data: " + qrCodeTest.getEncodedInputData());
+        System.out.println("Final Raw Bit Data: " + qrCodeTest.getFinalRawDataBits().toString());
+
+
+        String input2 = "HELLO WORLD";
+        ErrorLevel EClevel2 = ErrorLevel.L;
+
+        FinalData qrCodeTest2 = new FinalData(input2, EClevel2);
+
+        System.out.println("\n\nInput Data: " + qrCodeTest2.getInputData());
+        System.out.println("Error Correction Level: " + qrCodeTest2.getErrorLevel());
+        System.out.println("Version: " +qrCodeTest2.getVersion());
+        System.out.println("Mode Indicator: " + qrCodeTest2.getModeIndicator().getModeIndicator());
+        System.out.println("Character Count Indicator: " + qrCodeTest2.getCharacterCountIndicator());
+        System.out.println("Encoded Input Data: " + qrCodeTest2.getEncodedInputData());
+        System.out.println("Final Raw Bit Data: " + qrCodeTest2.getFinalRawDataBits().toString());
+
+        String input3 = "HELLO WORLD";
+        ErrorLevel EClevel3 = ErrorLevel.Q;
+
+        FinalData qrCodeTest3 = new FinalData(input3, EClevel3);
+
+        System.out.println("\n\nInput Data: " + qrCodeTest3.getInputData());
+        System.out.println("Error Correction Level: " + qrCodeTest3.getErrorLevel());
+        System.out.println("Version: " +qrCodeTest3.getVersion());
+        System.out.println("Mode Indicator: " + qrCodeTest3.getModeIndicator().getModeIndicator());
+        System.out.println("Character Count Indicator: " + qrCodeTest3.getCharacterCountIndicator());
+        System.out.println("Encoded Input Data: " + qrCodeTest3.getEncodedInputData());
+        System.out.println("Final Raw Bit Data: " + qrCodeTest3.getFinalRawDataBits().toString());
     }
 }

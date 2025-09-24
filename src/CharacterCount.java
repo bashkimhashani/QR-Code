@@ -11,7 +11,7 @@ public class CharacterCount {
 
         int numOfPadding = getCharacterCountIndicatorLength(data);
 
-        for(int i = binaryDataLength.length(); i >= numOfPadding; i++) {
+        for(int i = binaryDataLength.length(); i < numOfPadding; i++) {
             binaryDataLength = "0" + binaryDataLength;
         }
 

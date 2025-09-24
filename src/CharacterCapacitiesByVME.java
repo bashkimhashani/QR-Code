@@ -43,21 +43,26 @@ public class CharacterCapacitiesByVME {
     };
 
     public static int getMostEfficientVersion(int DataLength, ErrorLevel errorLevel, Mode mode) {
-        int ErrorIndex = errorLevel.GetVersionIndex();
+        int ErrorIndex = errorLevel.getIndex();
         int ModeIndex = mode.getIndex();
         int version = 1;
 
         if(mode == Mode.NUMERIC && DataLength > 7089
                 || mode == Mode.ALPHANUMERIC && DataLength > 4296
-                || mode == Mode.BINARY && DataLength > 2953
+                || mode == Mode.BYTE && DataLength > 2953
                 || mode == Mode.KANJI && DataLength > 1817) {
             System.out.println("This data length is to large and can not be made into a QR Code!");
         }
 
-        for(int i = 0; i < CharacterCapacities.length; i++) {
+        int i = 0;
+        boolean repeat = true;
+
+        while (repeat) {
             if(DataLength < CharacterCapacities[i][ErrorIndex][ModeIndex]) {
+                repeat = false;
                 version = i + 1;
             }
+            i++;
         }
         return version;
     }
